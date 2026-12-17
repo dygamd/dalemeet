@@ -1,0 +1,41 @@
+<!doctype html><html lang="ms"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DALEMeet</title><link rel="icon" href="/logo.png">
+<style>
+:root{--ink:#1d0f38;--vio:#4b1d95;--gold:#e0b14a;--paper:#fff;--tile:#2c1954}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #c9bce0;background:#fff;color:var(--ink)}
+button{cursor:pointer;background:var(--vio);color:#fff;border-color:var(--vio)}button.on{background:var(--gold);color:var(--ink)}button.end{background:#b3263e}
+[hidden]{display:none!important}
+.page{max-width:680px;margin:auto;padding:24px;text-align:center}.page img{width:220px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+.item{border-top:2px solid var(--gold);padding:10px 0;text-align:left}
+#room{height:100dvh;display:flex;flex-direction:column;background:var(--ink);color:#fff}
+header{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:2px solid var(--gold)}
+main{flex:1;display:flex;min-height:0}
+#grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:minmax(150px,1fr);gap:8px;padding:8px;overflow:auto}
+.tile{position:relative;background:var(--tile);border-radius:12px;overflow:hidden;min-height:0}
+.tile video{width:100%;height:100%;object-fit:contain}.tile span{position:absolute;left:8px;bottom:6px;background:#0008;padding:1px 8px;border-radius:6px}
+#wb{flex:3;border:0;background:#fff}#wb:not([hidden])+#grid{flex:1;grid-template-columns:1fr}
+aside{width:280px;display:flex;flex-direction:column;padding:8px;background:#fff;color:var(--ink)}#log{flex:1;overflow:auto;overflow-wrap:anywhere}
+footer{padding:4px}
+@media(max-width:700px){main{flex-direction:column}aside{width:100%;height:40%}}
+</style>
+<section id="home" class="page" hidden><img src="/logo.png" alt="DALEMeet"><h1>DALEMeet</h1>
+<button id="login">Log masuk sebagai owner</button>
+<div id="dash" hidden><div class="row"><input id="title" placeholder="Tajuk kelas"><input id="when" type="datetime-local"><input id="dur" type="number" value="60" min="15" style="width:90px" aria-label="Tempoh minit"><label><input id="priv" type="checkbox"> Private</label><button id="create">Cipta meeting</button></div><div id="list"></div></div></section>
+<section id="lobby" class="page" hidden><img src="/logo.png" alt=""><h2 id="rname"></h2><div class="row"><input id="name" placeholder="Nama anda"><input id="code" placeholder="Kod kelas" hidden><button id="join">Sertai kelas</button></div><p id="err" role="alert"></p></section>
+<section id="room" hidden><header><b id="htitle"></b><span id="timer"></span></header>
+<main><iframe id="wb" hidden allow="clipboard-write" title="Whiteboard"></iframe><div id="grid"></div>
+<aside id="chat" hidden><div id="log"></div><input id="msg" placeholder="Taip mesej, tekan Enter"></aside></main>
+<footer class="row">
+<button id="mic">Mic</button><button id="cam">Kamera</button><button id="noise" class="on">Tapis bunyi</button>
+<select id="bg" aria-label="Background"><option value="">Tiada background</option><option value="blur">Blur</option><option value="#4b1d95">Ungu</option><option value="/logo.png">Logo DALE</option><option value="file">Gambar sendiri…</option></select>
+<select id="filter" aria-label="Filter"><option value="none">Tiada filter</option><option value="brightness(1.2)">Cerah</option><option value="sepia(.5)">Hangat</option><option value="grayscale(1)">Hitam putih</option><option value="contrast(1.2) saturate(1.3)">Tajam</option></select>
+<input id="file" type="file" accept="image/*" hidden>
+<button id="share">Kongsi skrin</button><button id="hand">Angkat tangan</button><button id="chatbtn">Chat</button><button id="copy">Salin link</button>
+<span id="host" class="row"><button id="wbbtn">Whiteboard</button><button id="timebtn">Timer</button><button id="muteall">Mute semua</button><button id="rec">Rakam</button></span>
+<button id="leave" class="end">Keluar</button></footer></section>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/dist/livekit-client.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js"></script>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script type="module" src="/app.js"></script></html>
